@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Танцевальный клуб "Простые движения" — Социальные танцы в Краснодаре</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Подключение стилей Slick Slider -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+    <style>
+        :root {
+            --primary-red: #d90429;
+            --dark-red: #8d0801;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --text-dark: #2b2d42;
+            --header-height: 70px;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            line-height: 1.6; 
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        /* --- НАВИГАЦИЯ --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
+            z-index: 1000; position: fixed; width: 100%; height: var(--header-height);
+        }
+        .logo { font-family: 'Playfair Display', serif; color: white; font-size: 1.2rem; font-weight: 900; text-transform: uppercase; }
+        .logo span { color: var(--primary-red); }
+
+        .nav-links { display: none; list-style: none; }
+        .nav-links a { color: white; text-decoration: none; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-left: 20px; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary-red); }
+
+        .burger { cursor: pointer; display: block; }
+        .burger div { width: 25px; height: 2px; background: white; margin: 6px; }
+
+        /* --- ГЕРОЙ-БЛОК --- */
+        header {
+            position: relative; height: 100vh; color: white;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; }
+        .video-bg video { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.4); }
+
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px; padding: 0 10px; }
+        .btn {
+            background: var(--primary-red); color: white; border: none; padding: 15px 35px;
+            font-size: 0.9rem; cursor: pointer; text-transform: uppercase; font-weight: 700;
+            text-decoration: none; transition: var(--transition); display: inline-block;
+        }
+        .btn:hover { background: var(--dark-red); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* --- ОБЩИЕ СТИЛИ СЕКЦИЙ --- */
+        .section { padding: 80px 10%; scroll-margin-top: var(--header-height); }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 40px; text-align: center; }
+        .section-title span { color: var(--primary-red); }
+
+        /* --- БЛОК 1: НАПРАВЛЕНИЯ --- */
+        .styles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .style-card { 
+            background: var(--white); padding: 40px 25px; text-align: center; 
+            border: 1px solid #eee; transition: var(--transition);
+        }
+        .style-card:hover { border-color: var(--primary-red); transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .style-card h3 { color: var(--primary-red); margin-bottom: 15px; text-transform: uppercase; font-size: 1.3rem; }
+        .style-card p { font-size: 0.95rem; color: #555; }
+
+        /* --- ГАЛЕРЕЯ --- */
+        .gallery-bg { background: var(--light-gray); }
+        .slider-container { max-width: 900px; margin: 0 auto; }
+        .slide { padding: 10px; }
+        .slide img { 
+            width: 100%; 
+            height: 500px; 
+            object-fit: cover; 
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        /* Настройка стрелок слайдера */
+        .slick-prev, .slick-next {
+            width: 50px;
+            height: 50px;
+            z-index: 100;
+        }
+        .slick-prev:before, .slick-next:before {
+            font-size: 50px;
+            color: var(--primary-red);
+        }
+        .slick-prev { left: -60px; }
+        .slick-next { right: -60px; }
+        
+        /* Точки навигации */
+        .slick-dots li button:before {
+            font-size: 12px;
+            color: var(--primary-red);
+        }
+        .slick-dots li.slick-active button:before {
+            color: var(--dark-red);
+        }
+
+        /* --- БЛОК 2: РАСПИСАНИЕ --- */
+        .schedule-bg { background: var(--white); }
+        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .day-card { background: var(--light-gray); padding: 25px; border-left: 4px solid var(--primary-red); box-shadow: 0 5px 15px rgba(0,0,0,0.03); }
+        .day-card h4 { color: var(--primary-red); margin-bottom: 15px; text-transform: uppercase; font-weight: 700; }
+        .slot { font-size: 0.85rem; margin-bottom: 10px; border-bottom: 1px dashed #ddd; padding-bottom: 5px; color: #444; }
+        .slot b { color: #000; font-weight: 700; }
+
+        /* --- КОНТАКТЫ И ФУТЕР --- */
+        .contacts-info { text-align: center; background: #111; color: white; padding: 80px 10%; }
+        .contacts-info p { margin-bottom: 10px; font-size: 1.1rem; font-weight: 300; }
+
+        /* --- МОДАЛЬНОЕ ОКНО (НОВАЯ ФОРМА) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 2000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-height: 95vh;
+            overflow-y: auto;
+            border-top: 5px solid var(--primary-red);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--primary-red);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            color: #333;
+            line-height: 1;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #666;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        /* Класс для подсветки поля с ошибкой */
+        input.input-error,
+        textarea.input-error {
+            border-color: red;
+            background-color: #fff0f0;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            font-size: 0.85rem;
+            margin: 15px 0;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: var(--transition);
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .status-message.success { 
+            color: #155724;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            display: block; 
+        }
+        .status-message.error { 
+            color: #721c24;
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            display: block; 
+        }
+
+        /* МОБИЛЬНОЕ МЕНЮ */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 80%; height: 100%; background: var(--white);
+            z-index: 1500; padding: 80px 40px; transition: 0.5s; box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu a { display: block; font-size: 1.4rem; color: var(--text-dark); text-decoration: none; margin-bottom: 25px; font-weight: 700; }
+
+        @media (min-width: 992px) {
+            .nav-links { display: flex; }
+            .burger { display: none; }
+            .hero h1 { font-size: 4.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .slide img { height: 300px; }
+            .slick-prev { left: -30px; }
+            .slick-next { right: -30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Простые <span>Движения</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#styles">Направления</a></li>
+            <li><a href="#gallery">Галерея</a></li>
+            <li><a href="#schedule">Расписание</a></li>
+            <li><a href="javascript:void(0)" class="open-modal-btn">Связь с нами</a></li>
+        </ul>
+        <div class="burger" onclick="toggleMenu()">
+            <div></div><div></div><div></div>
+        </div>
+    </nav>
+
+    <header>
+        <div class="video-bg">
+            <video autoplay muted loop playsinline>
+                <source src="video.MP4" type="video/MP4">
+            </video>
+        </div>
+        <div class="hero">
+            <h1>Танцуй для жизни</h1>
+            <p>Школа парных социальных танцев в самом центре Краснодара</p><br>
+            <a href="#schedule" class="btn">Посмотреть расписание</a>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close" onclick="toggleMenu()">&times;</span>
+        <a href="#" onclick="toggleMenu()">Главная</a>
+        <a href="#styles" onclick="toggleMenu()">Направления</a>
+        <a href="#gallery" onclick="toggleMenu()">Галерея</a>
+        <a href="#schedule" onclick="toggleMenu()">Расписание</a>
+        <a href="javascript:void(0)" class="open-modal-btn" onclick="toggleMenu()">Связь с нами</a>
+    </div>
+
+    <!-- БЛОК 1: НАПРАВЛЕНИЯ -->
+    <section class="section" id="styles">
+        <h2 class="section-title">Наши <span>Направления</span></h2>
+        <div class="styles-grid">
+            <div class="style-card">
+                <h3>Аргентинское Танго</h3>
+                <p>Танец-диалог, основанный на импровизации и глубоком контакте. Мы учим танцевать не только схемы, но и чувства.</p>
+            </div>
+            <div class="style-card">
+                <h3>Сальса и Мамбо</h3>
+                <p>Зажигательная энергия Карибского бассейна. Ритм, драйв и свобода движений для вечеринок по всему миру.</p>
+            </div>
+            <div class="style-card">
+                <h3>Бачата</h3>
+                <p>Самый романтичный и чувственный танец. Простая база и невероятная музыкальность, доступная каждому.</p>
+            </div>
+            <div class="style-card">
+                <h3>Линди-хоп</h3>
+                <p>Танцы под джазовую музыку 30-х годов. Море позитива, прыжков и искреннего веселья в каждом шаге.</p>
+            </div>
+            <div class="style-card">
+                <h3>Блюз</h3>
+                <p>Медленный, обволакивающий танец. Учит расслаблению, плавной пластике и умению слышать самые тонкие нюансы музыки.</p>
+            </div>
+            <div class="style-card">
+                <h3>Бальбоа</h3>
+                <p>Изящный и быстрый свинг-танец для плотных танцполов. Элегантность и виртуозная работа ног.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК: ГАЛЕРЕЯ -->
+    <section class="section gallery-bg" id="gallery">
+        <h2 class="section-title">Наша <span>Галерея</span></h2>
+        <div class="slider-container">
+            <div class="slide">
+                <img src="photo_2025-09-27_14-20-23.jpg" alt="Танцевальное мероприятие 1">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-20-58.jpg" alt="Танцевальное мероприятие 2">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-17-18.jpg" alt="Танцевальное мероприятие 3">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-17-39.jpg" alt="Танцевальное мероприятие 4">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-18-37.jpg" alt="Танцевальное мероприятие 5">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-22-23.jpg" alt="Танцевальное мероприятие 6">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-20-58%20(2).jpg" alt="Танцевальное мероприятие 7">
+            </div>
+            <div class="slide">
+                <img src="photo_2025-09-27_14-22-23.jpg" alt="Танцевальное мероприятие 8">
+            </div>
+        </div>
+    </section>
+
+    <!-- БЛОК 2: РАСПИСАНИЕ -->
+    <section class="section schedule-bg" id="schedule">
+        <h2 class="section-title">Актуальное <span>Расписание</span></h2>
+        <div class="schedule-grid">
+            <div class="day-card">
+                <h4>Понедельник</h4>
+                <div class="slot">19:00-20:00 — <b>Блюз / Растяжка</b></div>
+                <div class="slot">19:00-20:15 — <b>Танго (Высокий уровень)</b></div>
+                <div class="slot">20:15-21:30 — <b>Танго (Начинающие)</b></div>
+            </div>
+            <div class="day-card">
+                <h4>Вторник</h4>
+                <div class="slot">19:00-20:00 — <b>Бачата / Блюз</b></div>
+                <div class="slot">20:00-21:00 — <b>Сальса / Линди-хоп</b></div>
+                <div class="slot">21:00-22:00 — <b>Мамбо</b></div>
+            </div>
+            <div class="day-card">
+                <h4>Четверг</h4>
+                <div class="slot">19:00-20:15 — <b>Танго (Высокий уровень)</b></div>
+                <div class="slot">20:00-21:00 — <b>Сальса</b></div>
+                <div class="slot">20:15-21:30 — <b>Танго (Начинающие)</b></div>
+            </div>
+            <div class="day-card">
+                <h4>Суббота</h4>
+                <div class="slot">11:00-12:00 — <b>Женские техники танго</b></div>
+                <div class="slot">12:00-14:00 — <b>Практика танго</b></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contacts-info">
+        <h2 style="margin-bottom: 30px; font-family: 'Playfair Display', serif; font-size: 2rem;">Приходите танцевать!</h2>
+        <p>📍 г. Краснодар, ул. Кузнечная, 6</p>
+        <p>📞 +7 (918) 445-79-55</p>
+        <p>✉️ prostie-krd@mail.ru</p><br>
+        <button class="btn open-modal-btn">Записаться на пробный урок</button>
+    </section>
+
+    <!-- МОДАЛЬНОЕ ОКНО С НОВОЙ ФОРМОЙ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Обратная связь</h2>
+                <button class="close-btn" id="closeFormBtn">&times;</button>
+            </div>
+            
+            <form id="feedbackForm">
+                <div class="form-group">
+                    <label for="fullName">ФИО</label>
+                    <input type="text" id="fullName" name="fullName" placeholder="Иванов Иван Иванович" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (999) 000-00-00" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="organization">Организация (необязательно)</label>
+                    <input type="text" id="organization" name="organization" placeholder="Название компании">
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" name="message" placeholder="Напишите ваш вопрос или комментарий..." required></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="policy" name="policy" required>
+                    <label for="policy">Согласен с политикой обработки персональных данных</label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">Отправить</button>
+                <div id="statusMessage" class="status-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Подключение jQuery (обязательно для Slick) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Подключение скрипта Slick Slider -->
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+
+    <script>
+        // --- 1. Мобильное меню ---
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // --- 2. Инициализация слайдера ---
+        $(document).ready(function(){
+            $('.slider-container').slick({
+                dots: true,
+                infinite: true,
+                speed: 500,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 3000,
+                arrows: true,
+                adaptiveHeight: true,
+                fade: false
+            });
+        });
+
+        // --- 3. Модальное окно ---
+        const overlay = document.getElementById('modalOverlay');
+        const openBtns = document.querySelectorAll('.open-modal-btn');
+        const closeBtn = document.getElementById('closeFormBtn');
+        const form = document.getElementById('feedbackForm');
+        const statusMsg = document.getElementById('statusMessage');
+        const inputs = form.querySelectorAll('input, textarea');
+
+        // URL для отправки формы (замените на свой)
+        const FORM_ACTION_URL = 'https://formcarry.com/s/vxAPX8zMXIM';
+
+        // History API и управление модалкой
+        function openModal() {
+            overlay.classList.add('active');
+            history.pushState({ formOpen: true }, "", "?feedback_form");
+        }
+
+        function closeModal() {
+            overlay.classList.remove('active');
+            statusMsg.className = 'status-message';
+            statusMsg.textContent = '';
+            inputs.forEach(input => input.classList.remove('input-error'));
+            
+            if (location.search.includes('feedback_form')) {
+                history.back();
+            }
+        }
+
+        openBtns.forEach(btn => {
+            btn.addEventListener('click', openModal);
+        });
+
+        closeBtn.addEventListener('click', () => history.back());
+
+        window.addEventListener('popstate', () => {
+            overlay.classList.remove('active');
+        });
+
+        // --- 4. LocalStorage ---
+        inputs.forEach(input => {
+            const savedValue = localStorage.getItem(input.name);
+            if (savedValue && input.type !== 'checkbox') {
+                input.value = savedValue;
+            } else if (input.type === 'checkbox' && savedValue === 'true') {
+                input.checked = true;
+            }
+
+            input.addEventListener('input', () => {
+                input.classList.remove('input-error');
+                
+                if (input.type === 'checkbox') {
+                    localStorage.setItem(input.name, input.checked);
+                } else {
+                    localStorage.setItem(input.name, input.value);
+                }
+            });
+        });
+
+        // --- 5. Отправка формы с ПОЛНОЙ ВАЛИДАЦИЕЙ ---
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Сброс предыдущих ошибок
+            statusMsg.className = 'status-message';
+            statusMsg.textContent = '';
+            inputs.forEach(input => input.classList.remove('input-error'));
+
+            // Получаем поля
+            const fullNameInput = document.getElementById('fullName');
+            const phoneInput = document.getElementById('phone');
+            const emailInput = document.getElementById('email');
+            
+            const fullNameValue = fullNameInput.value;
+            const phoneValue = phoneInput.value;
+            const emailValue = emailInput.value;
+
+            // --- БЛОК ВАЛИДАЦИИ ---
+
+            // Проверка ФИО (не должно быть цифр)
+            if (/\d/.test(fullNameValue)) {
+                statusMsg.textContent = 'Ошибка: В поле ФИО не должно быть цифр.';
+                statusMsg.classList.add('error');
+                fullNameInput.classList.add('input-error');
+                return;
+            }
+
+            // Проверка Телефона (не должно быть букв)
+            if (/[a-zA-Zа-яА-ЯёЁ]/.test(phoneValue)) {
+                statusMsg.textContent = 'Ошибка: В поле Телефон не должно быть букв.';
+                statusMsg.classList.add('error');
+                phoneInput.classList.add('input-error');
+                return;
+            }
+
+            // Проверка Email (формат)
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailRegex.test(emailValue)) {
+                statusMsg.textContent = 'Ошибка: Введите корректный Email (например, example@mail.com).';
+                statusMsg.classList.add('error');
+                emailInput.classList.add('input-error');
+                return;
+            }
+
+            // --- КОНЕЦ ВАЛИДАЦИИ ---
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Отправка...';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(FORM_ACTION_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                if (response.ok) {
+                    statusMsg.textContent = 'Форма успешно отправлена! Мы скоро с вами свяжемся.';
+                    statusMsg.classList.add('success');
+                    form.reset();
+                    inputs.forEach(input => localStorage.removeItem(input.name));
+                    
+                    // Закрываем модальное окно через 3 секунды
+                    setTimeout(() => { 
+                        closeModal();
+                    }, 3000);
+                } else {
+                    throw new Error('Сервер вернул ошибку');
+                }
+            } catch (error) {
+                statusMsg.textContent = 'Ошибка при отправке. Пожалуйста, попробуйте позже.';
+                statusMsg.classList.add('error');
+                console.error(error);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Отправить';
+            }
+        });
+    </script>
+</body>
+</html>
